@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0e2a22">
 <link rel="icon" href="data:,">
-<title>Codes im Mittelalter | Klasse 6C</title>
+<title>HARBI · Die Code-Knacker | Klasse 6C</title>
 <style>
 :root{
   --p-paper:oklch(93.6% .025 91);--p-paper-2:oklch(90.3% .023 89);--p-paper-3:oklch(85.4% .02 88);
@@ -55,6 +55,9 @@ input,textarea,select{width:100%;border:1.5px solid var(--text);border-radius:12
 textarea{min-height:112px;resize:vertical;line-height:1.5;overflow:hidden}
 input:focus,textarea:focus,select:focus{border-color:var(--text)}
 input[readonly]{background:var(--surface-soft)}
+#studentName.is-empty{border-color:oklch(58% .15 25);animation:nameEmptyPulse 2.2s ease-in-out infinite}
+#studentName.is-filled{border:2px solid oklch(50% .14 145);box-shadow:0 0 0 2px color-mix(in oklch,oklch(50% .14 145) 18%,transparent);animation:none}
+@keyframes nameEmptyPulse{0%,100%{border-color:color-mix(in oklch,oklch(58% .15 25) 45%,var(--text));box-shadow:0 0 0 0 transparent}50%{border-color:oklch(58% .15 25);box-shadow:0 0 0 3px color-mix(in oklch,oklch(58% .15 25) 12%,transparent)}}
 .btn{min-height:48px;border:1.5px solid var(--text);border-radius:999px;padding:10px 18px;background:var(--accent);font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .18s ease-out,box-shadow .18s ease-out}
 .btn:hover{transform:translateY(-2px);box-shadow:0 4px 0 var(--text)}
 .btn:active{transform:translateY(0);box-shadow:none}
@@ -108,7 +111,41 @@ footer{padding:22px 0 0;border-top:1px solid var(--line);font-size:.82rem;color:
 .progress-track{height:10px;background:var(--surface-strong);border-radius:999px;overflow:hidden}
 .progress-bar{height:100%;width:0;background:var(--accent);transition:width .2s ease-out}
 .nav-status{margin-top:18px;font-size:.8rem;color:var(--muted)}
-@media(min-width:560px){.identity{grid-template-columns:1.5fr 1fr}.identity .class-fixed{grid-column:1/-1}.code-grid{grid-template-columns:repeat(8,1fr)}}
+.story{padding:18px 0 40px;scroll-margin-top:20px}
+.story-stage{margin-top:20px;border:1.5px solid var(--text);border-radius:24px;overflow:hidden;background:var(--text);color:var(--surface)}
+.game-head{display:grid;background:color-mix(in oklch,var(--text) 90%,var(--surface))}
+.game-paper{margin:22px;padding:22px 18px;background:var(--surface);color:var(--text);text-align:center;transform:rotate(-1deg);border-radius:8px;box-shadow:8px 8px 0 color-mix(in oklch,var(--accent) 45%,transparent)}
+.game-code-label{display:block;font-size:.72rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;margin-bottom:8px}
+.game-code{display:flex;justify-content:center;gap:clamp(14px,4vw,34px);font-family:monospace;font-size:clamp(2rem,6vw,3.4rem);font-weight:700;line-height:1.1}
+.stopwatch-wrap{padding:18px 22px}
+.stopwatch{width:100%;height:100%;min-height:112px;border:2px solid var(--accent);border-radius:18px;background:transparent;color:var(--surface);display:grid;place-content:center;gap:3px;text-align:center;padding:14px}
+.stopwatch:hover{background:color-mix(in oklch,var(--accent) 10%,transparent)}
+.stopwatch-time{font-family:monospace;font-size:2.25rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
+.stopwatch-action{color:var(--accent);font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.game-rules{padding:4px 22px 18px;font-size:.92rem}
+.game-rules h3{font-family:var(--font-display);font-size:1.45rem;font-weight:400;color:var(--surface);margin-bottom:10px}
+.game-rules ol{padding-left:24px;display:grid;gap:5px}
+.game-rules strong{color:var(--accent)}
+.game-solution{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px;padding:8px 22px 16px}
+.game-solution-label{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.solution-slots{display:flex;gap:8px}
+.solution-slot{width:48px;height:52px;border:2px dashed var(--surface);border-radius:10px;display:grid;place-items:center;font-family:monospace;font-size:1.6rem;font-weight:700;color:var(--accent)}
+.solution-slot.filled{border-style:solid;border-color:var(--accent);background:color-mix(in oklch,var(--accent) 12%,transparent)}
+.game-alphabet{padding:0 18px 12px}
+.alphabet-instruction{font-size:.86rem;margin-bottom:6px}
+.game-alphabet-row{display:grid;grid-template-columns:repeat(26,minmax(0,1fr));gap:4px;padding:12px 4px 18px}
+.alphabet-letter{position:relative;width:100%;min-width:0;height:52px;padding:0;border:2px solid var(--surface);border-radius:8px;background:var(--surface);color:var(--text);font-size:clamp(.58rem,1.6vw,.95rem);font-weight:700;line-height:1;transition:border-color .18s ease,background .18s ease}
+.alphabet-letter.is-correct{z-index:2;border-color:oklch(55% .16 145);box-shadow:0 0 0 2px oklch(55% .16 145);background:var(--success);opacity:1;animation:letterWobble .45s ease-in-out}
+.alphabet-letter.is-wrong{border-color:oklch(55% .19 25);background:color-mix(in oklch,var(--surface) 86%,oklch(55% .19 25))}
+.alphabet-letter.is-wrong::after{content:"×";position:absolute;right:-5px;top:-11px;width:20px;height:20px;border:2px solid var(--surface);border-radius:50%;background:oklch(55% .19 25);color:var(--surface);font-size:1rem;line-height:16px;font-weight:700}
+.game-feedback{display:flex;align-items:center;justify-content:flex-end;gap:12px;min-height:60px;padding:0 22px 18px;font-size:.88rem}
+.alphabet-reset{flex:none;min-height:44px;border:0;background:transparent;color:var(--surface);text-decoration:underline;text-underline-offset:4px;padding:8px}
+.story-stage .btn{color:var(--text)}
+.story-start{display:flex;justify-content:center;margin-top:16px}
+@keyframes letterWobble{0%,100%{transform:rotate(0) translateY(0)}25%{transform:rotate(-4deg) translateY(-2px)}50%{transform:rotate(4deg) translateY(0)}75%{transform:rotate(-2deg) translateY(-1px)}}
+@media(min-width:650px){.game-head{grid-template-columns:1.35fr .8fr;align-items:stretch}.stopwatch-wrap{padding:22px 22px 22px 0}}
+@media(max-width:560px){.game-alphabet{padding-inline:10px}.game-alphabet-row{gap:1px;padding-inline:2px}.alphabet-letter{height:46px;border-width:1.5px;border-radius:5px;font-size:.6rem}.alphabet-letter.is-wrong::after{right:-3px;top:-8px;width:16px;height:16px;border-width:1px;font-size:.82rem;line-height:14px}.game-feedback{align-items:flex-end;flex-direction:column;gap:0}.solution-slot{width:42px;height:46px}}
+@media(min-width:560px){.identity{grid-template-columns:1.5fr .6fr}.identity .class-fixed{grid-column:auto}.code-grid{grid-template-columns:repeat(8,1fr)}}
 @media(min-width:1000px){
   .mobile-top{display:none}.app-shell{display:grid;grid-template-columns:240px minmax(0,1fr);max-width:1440px;margin:auto}
   .sidebar{display:block;position:sticky;top:0;height:100dvh;padding:28px 20px;border-right:1px solid var(--line);overflow-y:auto}
@@ -118,27 +155,29 @@ footer{padding:22px 0 0;border-top:1px solid var(--line);font-size:.82rem;color:
   .side-nav a.active{background:var(--accent);border-color:var(--text)}
   .side-nav a.active span{color:var(--text)}
   .side-actions{display:grid;gap:10px;margin-top:18px}.side-actions .btn{width:100%;font-size:.82rem}
-  .content{padding:42px 44px 80px;max-width:940px}.mission{padding-top:28px}
+  .content{padding:42px 44px 80px;max-width:940px}.story,.mission{padding-top:28px}
 }
 @media(max-width:380px){.content{padding-left:12px;padding-right:12px}.code-grid{gap:6px}.term{grid-template-columns:1fr;gap:2px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 @media print{
-  @page{margin:16mm}html{font-size:14pt}body{background:white}.sidebar,.mobile-top,.btn,.helper,.skip,.progress-wrap,.nav-status{display:none!important}
-  .app-shell{display:block}.content{max-width:none;padding:0}.hero{padding-top:0}h1{font-size:30pt}.mission{break-before:page;padding-top:0}.mission:first-of-type{break-before:auto}
+  @page{margin:16mm}html{font-size:14pt}body{background:white}.sidebar,.mobile-top,.btn,.helper,.skip,.progress-wrap,.nav-status,.story{display:none!important}
+  .app-shell{display:block}.content{max-width:none;padding:0}.hero{padding-top:0}h1{font-size:30pt}.mission{break-before:page;padding-top:0}.mission#auftrag1{break-before:auto}
   .divider{background:white;color:var(--text);border:1px solid var(--text)}textarea{min-height:80px;overflow:visible}.feedback{display:none!important}.question{break-inside:avoid}.info{break-inside:avoid}
 }
 </style>
+<!-- Unterrichtseinheit 2: Arbeitsauftrag für etwa 90 Minuten -->
 </head>
 <body>
 <a class="skip" href="#main">Zu den Aufgaben springen</a>
 <div class="app-shell">
 <aside class="sidebar" aria-label="Seitennavigation">
-  <div class="brandline"><div class="brand">Codes im<br>Mittelalter</div><span class="class-tag">Klasse 6C</span></div>
+  <div class="brandline"><div class="brand">HARBI<br>Code-Knacker</div><span class="class-tag">Klasse 6C</span></div>
   <nav class="side-nav" aria-label="Aufträge">
-    <a href="#auftrag1" class="active"><span>Auftrag 1</span>Siegel oder Code?</a>
-    <a href="#auftrag2"><span>Auftrag 2</span>Caesar-Code</a>
-    <a href="#auftrag3"><span>Auftrag 3</span>Partner-Code</a>
-    <a href="#auftrag4"><span>Auftrag 4</span>Eigener Code</a>
+    <a href="#geschichte" class="active"><span>Einleitung</span>Das Code-Spiel</a>
+    <a href="#auftrag1"><span>Auftrag 1</span>Caesar wiederholen</a>
+    <a href="#auftrag2"><span>Auftrag 2</span>Schlüssel finden</a>
+    <a href="#auftrag3"><span>Auftrag 3</span>Wechsel-Code</a>
+    <a href="#auftrag4"><span>Auftrag 4</span>Partner-Code</a>
   </nav>
   <div class="progress-wrap"><div class="progress-label"><span>Antwortfelder</span><span data-progress-text>0 %</span></div><div class="progress-track"><div class="progress-bar" data-progress-bar></div></div></div>
   <div class="side-actions"><button class="btn small" type="button" data-print>Drucken / PDF</button><button class="btn small secondary" type="button" data-reset>Antworten löschen</button></div>
@@ -146,165 +185,177 @@ footer{padding:22px 0 0;border-top:1px solid var(--line);font-size:.82rem;color:
 </aside>
 <div>
 <header class="mobile-top">
-  <div class="brandline"><div class="brand">Codes im Mittelalter</div><span class="class-tag">Klasse 6C</span></div>
+  <div class="brandline"><div class="brand">HARBI Code-Knacker</div><span class="class-tag">Klasse 6C</span></div>
   <details class="mobile-menu"><summary>Aufträge und Speichern</summary><nav class="mobile-links" aria-label="Aufträge mobil">
-    <a href="#auftrag1">Auftrag 1: Siegel oder Code?</a><a href="#auftrag2">Auftrag 2: Caesar-Code</a><a href="#auftrag3">Auftrag 3: Partner-Code</a><a href="#auftrag4">Auftrag 4: Eigener Code</a>
+    <a href="#geschichte">Einleitung: Das Code-Spiel</a><a href="#auftrag1">Auftrag 1: Caesar wiederholen</a><a href="#auftrag2">Auftrag 2: Schlüssel finden</a><a href="#auftrag3">Auftrag 3: Wechsel-Code</a><a href="#auftrag4">Auftrag 4: Partner-Code</a>
   </nav><div class="progress-wrap"><div class="progress-label"><span>Antwortfelder</span><span data-progress-text>0 %</span></div><div class="progress-track"><div class="progress-bar" data-progress-bar></div></div></div><div class="actions"><button class="btn small" type="button" data-print>Drucken / PDF</button><button class="btn small secondary" type="button" data-reset>Antworten löschen</button></div><p class="save-note" data-save-status role="status">Antworten werden auf diesem Gerät gespeichert.</p></details>
 </header>
 <main class="content" id="main">
 <header class="hero" id="top">
-  <div class="kicker">Informatik · Klasse 6C</div>
-  <h1>Der Geheimauftrag auf Burg Rabenfels</h1>
-  <p class="lead">Ein Bote hat einen Brief. Andere dürfen den Brief nicht lesen. Hilf ihm: Mach aus dem Text einen Geheimcode.</p>
+  <div class="kicker">HARBI · Informatik · Klasse 6C</div>
+  <h1>Die Code-Knacker</h1>
+  <p class="lead">Du kennst schon den Caesar-Code. Jetzt bekommst du einen neuen Auftrag: Finde die fehlende Verschiebezahl. Danach machst du den Code besser.</p>
   <div class="identity">
     <div><label for="studentName">Dein Name</label><input id="studentName" data-save autocomplete="name" placeholder="Name eingeben"></div>
-    <div><label for="workDate">Datum</label><input id="workDate" data-save type="date"></div>
     <div class="class-fixed"><label for="className">Klasse</label><input id="className" value="6C" readonly aria-readonly="true"></div>
   </div>
   <div class="howto" aria-label="Arbeitshinweise">
     <p>Schreibe deine Antworten in die Felder.</p>
     <p>Drücke auf <strong>Prüfen</strong>. Dann siehst du, ob deine Antwort richtig ist.</p>
-    <p>Deine Antworten bleiben auf diesem iPad. Am Ende kannst du deine Arbeit über <strong>Drucken / PDF</strong> sichern.</p>
+    <p>Du darfst die Hilfe-Kästen benutzen. Am Ende kannst du deine Arbeit über <strong>Drucken / PDF</strong> sichern.</p>
   </div>
 </header>
-<section class="mission" id="auftrag1" aria-labelledby="title1">
-  <div class="divider"><span>Auftrag 1 · Siegel oder Code?</span><span>1 / 4</span></div>
-  <h2 id="title1">Was macht das Siegel?</h2>
-  <p class="intro">Lies den Text. Dann beantworte die Fragen.</p>
-  <div class="info">Ein Bote hat einen Brief. Ein <strong>Wachssiegel</strong> hält den Brief zu. Ein fremder Mensch macht den Brief auf. Er liest den Brief. Dann macht er ihn wieder zu.</div>
-  <div class="question">
-    <label class="task-label" for="q11"><span class="number">1.1</span>Was kann der fremde Mensch jetzt lesen? Schreibe einen Satz.</label>
-    <textarea id="q11" data-save data-track placeholder="Der fremde Mensch kann …"></textarea>
-  </div>
-  <div class="question">
-    <div class="task-label"><span class="number">1.2</span>Was ist richtig? Wähle einen Satz.</div>
-    <div class="choices" role="radiogroup" aria-label="Aussagen zum Siegel">
-      <label class="choice"><input type="radio" name="seal" value="a" data-save><span>Das Siegel macht aus den Buchstaben einen Geheimcode.</span></label>
-      <label class="choice"><input type="radio" name="seal" value="b" data-save><span>Das Siegel zeigt: Der Brief war zu. Man kann den Brief aber trotzdem lesen.</span></label>
-      <label class="choice"><input type="radio" name="seal" value="c" data-save><span>Mit einem Siegel kann niemand den Brief lesen.</span></label>
+
+<section class="story" id="geschichte" aria-labelledby="storyTitle">
+  <div class="divider"><span>Einleitung · Das Code-Spiel</span><span>Start</span></div>
+  <h2 id="storyTitle">Der geheime Zettel</h2>
+  <p class="intro">Ein geheimer Zettel wurde im Computerraum gefunden. Knacke das Wort. Es verrät dir, wo der erste Hinweis versteckt ist.</p>
+  <div class="story-stage" data-code-game>
+    <div class="game-head">
+      <div class="game-paper" aria-label="Der Geheimcode lautet DCWO">
+        <span class="game-code-label">Geheimcode · 4 Buchstaben</span>
+        <div class="game-code" aria-hidden="true"><span>D</span><span>C</span><span>W</span><span>O</span></div>
+      </div>
+      <div class="stopwatch-wrap">
+        <button class="stopwatch" type="button" data-stopwatch aria-pressed="false" aria-label="Stoppuhr starten">
+          <span class="stopwatch-time" data-stopwatch-time>00:00</span>
+          <span class="stopwatch-action" data-stopwatch-action>Start · klicken</span>
+        </button>
+      </div>
     </div>
-    <button class="btn small" type="button" data-check-choice="seal" data-answer="b" data-feedback="sealFeedback">Prüfen</button>
-    <div class="feedback" id="sealFeedback" role="status"></div>
+    <div class="game-rules">
+      <h3>So entschlüsselst du den Code</h3>
+      <ol>
+        <li>Die <strong>Verschiebezahl ist 2</strong>.</li>
+        <li>Gehe bei jedem Geheimbuchstaben <strong>2 Schritte nach links</strong>. Beispiel: C → B → A.</li>
+        <li>Klicke die vier Klartext-Buchstaben <strong>der Reihe nach</strong> im Alphabet an. Beginne mit D.</li>
+      </ol>
+    </div>
+    <div class="game-solution">
+      <span class="game-solution-label">Entschlüsseltes Wort</span>
+      <div class="solution-slots" aria-label="Deine vier Lösungsbuchstaben">
+        <span class="solution-slot" data-solution-slot>_</span><span class="solution-slot" data-solution-slot>_</span><span class="solution-slot" data-solution-slot>_</span><span class="solution-slot" data-solution-slot>_</span>
+      </div>
+    </div>
+    <div class="game-alphabet">
+      <div class="game-alphabet-row" data-game-alphabet role="group" aria-label="Vollständiges Alphabet von A bis Z"></div>
+    </div>
+    <div class="game-feedback"><button class="alphabet-reset" type="button" data-game-reset>Spiel zurücksetzen</button></div>
   </div>
-  <div class="terms" aria-label="Wichtige Wörter">
-    <div class="term"><strong>Klartext</strong><span>Den Text kannst du normal lesen.</span></div>
-    <div class="term"><strong>Geheimtext</strong><span>Der Text wurde verändert.</span></div>
-    <div class="term"><strong>Schlüssel</strong><span>Er sagt dir, wie der Text verändert wurde. Zum Beispiel: 3 Schritte.</span></div>
+  <div class="story-start"><a class="btn" href="#auftrag1">Weiter zu Auftrag 1</a></div>
+</section>
+
+<section class="mission" id="auftrag1" aria-labelledby="title1">
+  <div class="divider"><span>Auftrag 1 · Caesar wiederholen</span><span>1 / 4</span></div>
+  <h2 id="title1">Weißt du es noch?</h2>
+  <p class="intro">Beim Caesar-Code ersetzt du jeden Buchstaben. Der Schlüssel sagt dir, wie viele Schritte du gehst.</p>
+  <div class="info"><strong>Jetzt mit Schlüssel 2:</strong><br><strong>Verschlüsseln:</strong> Gehe 2 Schritte nach rechts.<br><strong>Entschlüsseln:</strong> Gehe 2 Schritte nach links.<br><strong>Beispiel:</strong> A → C und Z → B.</div>
+  <p class="hint" style="margin-left:0"><strong>Die Tabelle hilft dir:</strong> Oben steht der normale Buchstabe. Unten steht sein Geheimcode.</p>
+  <div class="alphabet" aria-label="Alphabet mit Caesar-Schlüssel 2" id="alphabetKey2"></div>
+  <div class="question inline-check">
+    <div><label class="task-label" for="q11"><span class="number">1.1</span>Schreibe <strong>KATZE</strong> als Geheimcode. Gehe bei jedem Buchstaben 2 Schritte nach rechts.</label><input id="q11" data-save data-track autocapitalize="characters" autocomplete="off" placeholder="Dein Geheimcode"></div>
+    <div><button class="btn small" type="button" data-check-target="q11" data-answer="MCVBG" data-feedback="f11">Prüfen</button><div class="feedback" id="f11" role="status"></div></div>
+  </div>
+  <div class="question inline-check">
+    <div><label class="task-label" for="q12"><span class="number">1.2</span>Lies <strong>YKT</strong>. Gehe bei jedem Buchstaben 2 Schritte nach links. Was steht da?</label><input id="q12" data-save data-track autocapitalize="characters" autocomplete="off" placeholder="Entschlüsseltes Wort"></div>
+    <div><button class="btn small" type="button" data-check-target="q12" data-answer="WIR" data-feedback="f12">Prüfen</button><div class="feedback" id="f12" role="status"></div></div>
   </div>
 </section>
 
 <section class="mission" id="auftrag2" aria-labelledby="title2">
-  <div class="divider"><span>Auftrag 2 · Caesar-Code</span><span>2 / 4</span></div>
-  <h2 id="title2">Der Caesar-Code</h2>
-  <p class="intro">Der Caesar-Code ist sehr alt. Du ersetzt jeden Buchstaben durch einen anderen Buchstaben.</p>
-  <div class="info"><strong>Schlüssel 3</strong><br><strong>Verschlüsseln:</strong> Gehe 3 Schritte nach rechts. A → D, B → E, Z → C.<br><strong>Entschlüsseln:</strong> Gehe 3 Schritte nach links.<br><strong>Beispiel:</strong> BURG → EXUJ</div>
-  <p class="hint" style="margin-left:0"><strong>Die Tabelle hilft dir:</strong> Oben steht der normale Buchstabe. Unten steht sein Geheimcode.</p>
-  <div class="alphabet" aria-label="Alphabet mit Caesar-Schlüssel 3" id="alphabetKey3"></div>
-  <div class="question inline-check">
-    <div><label class="task-label" for="q21"><span class="number">2.1</span>Lies <strong>EXUJ</strong>. Gehe bei jedem Buchstaben 3 Schritte nach links. Was steht da?</label><input id="q21" data-save data-track autocapitalize="characters" autocomplete="off" placeholder="Dein Klartext"></div>
-    <div><button class="btn small" type="button" data-check-target="q21" data-answer="BURG" data-feedback="f21">Prüfen</button><div class="feedback" id="f21" role="status"></div></div>
+  <div class="divider"><span>Auftrag 2 · Schlüssel finden</span><span>2 / 4</span></div>
+  <h2 id="title2">Probiere der Reihe nach</h2>
+  <p class="intro">Du hast den Geheimcode <strong>XHMFYE</strong> gefunden. Jeder Buchstabe wurde nach rechts verschoben. Die <strong>Verschiebezahl</strong> ist 1, 2, 3, 4 oder 5.</p>
+  <div class="info"><strong>So knackst du den Code:</strong><br>1. Probiere Verschiebezahl 1: Gehe bei jedem Buchstaben 1 Schritt nach links.<br>2. Dann probierst du 2, 3, 4 und 5 Schritte nach links.<br>3. Suche das deutsche Wort.<br><strong>Wichtig:</strong> Der Geheimcode bleibt XHMFYE. Nur die Verschiebezahl änderst du.</div>
+  <div class="question">
+    <h3>Der Schlüsseltester hilft dir</h3>
+    <p class="hint">Drücke auf den Knopf. Du siehst alle fünf Versuche.</p>
+    <div class="field"><label for="bruteCipher">Geheimcode</label><input id="bruteCipher" value="XHMFYE" autocapitalize="characters"></div>
+    <div class="actions"><button class="btn small" type="button" data-brute>Alle 5 Verschiebezahlen zeigen</button></div>
+    <div class="terms" id="bruteRows" aria-live="polite"><div class="term"><strong>Hier</strong><span>erscheinen deine fünf Versuche.</span></div></div>
   </div>
   <div class="question inline-check">
-    <div><label class="task-label" for="q22"><span class="number">2.2</span>Schreibe <strong>BOTEN</strong> als Geheimcode. Gehe bei jedem Buchstaben 3 Schritte nach rechts.</label><input id="q22" data-save data-track autocapitalize="characters" autocomplete="off" placeholder="Dein Geheimcode"></div>
-    <div><button class="btn small" type="button" data-check-target="q22" data-answer="ERWHQ" data-feedback="f22">Prüfen</button><div class="feedback" id="f22" role="status"></div></div>
+    <div><label class="task-label" for="q21"><span class="number">2.1</span>Welches deutsche Wort steht in einer Zeile?</label><input id="q21" data-save data-track autocapitalize="characters" placeholder="Das deutsche Wort"></div>
+    <div><button class="btn small" type="button" data-check-target="q21" data-answer="SCHATZ" data-feedback="f21">Prüfen</button><div class="feedback" id="f21" role="status"></div></div>
   </div>
   <div class="question inline-check">
-    <div><label class="task-label" for="q23"><span class="number">2.3</span>Lies <strong>ZLU NRPPHQ</strong>. Gehe bei jedem Buchstaben 3 Schritte nach links. Was steht da?</label><input id="q23" data-save data-track autocapitalize="characters" autocomplete="off" placeholder="Dein Klartext"></div>
-    <div><button class="btn small" type="button" data-check-target="q23" data-answer="WIR KOMMEN" data-feedback="f23">Prüfen</button><div class="feedback" id="f23" role="status"></div></div>
+    <div><label class="task-label" for="q22"><span class="number">2.2</span>Welche Verschiebezahl passt? Schreibe nur die Zahl.</label><input id="q22" data-save data-track inputmode="numeric" placeholder="Die Zahl"></div>
+    <div><button class="btn small" type="button" data-check-target="q22" data-answer="5" data-feedback="f22">Prüfen</button><div class="feedback" id="f22" role="status"></div></div>
   </div>
-  <details class="helper"><summary>Caesar-Hilfe öffnen</summary><div class="helper-body">
-    <p>Diese Hilfe kannst du in Auftrag 3 benutzen.</p>
-    <p><strong>So geht es:</strong><br>1. Schreibe deinen Text.<br>2. Wähle einen Schlüssel.<br>3. Drücke auf einen Knopf.</p>
-    <p>Schreibe Ä als AE, Ö als OE, Ü als UE und ß als SS.</p>
-    <div class="field"><label for="caesarText">Dein Text</label><textarea id="caesarText" placeholder="Schreibe hier deinen Text"></textarea></div>
-    <div class="field"><label for="caesarKey">Schlüssel</label><select id="caesarKey"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option></select></div>
-    <div class="actions"><button class="btn small" type="button" data-caesar="encode">Verschlüsseln</button><button class="btn small secondary" type="button" data-caesar="decode">Entschlüsseln</button></div>
-    <div class="output" id="caesarOutput" role="status" aria-live="polite">Das Ergebnis erscheint hier.</div>
-  </div></details>
 </section>
 
 <section class="mission" id="auftrag3" aria-labelledby="title3">
-  <div class="divider"><span>Auftrag 3 · Partner-Code</span><span>3 / 4</span></div>
-  <h2 id="title3">Schick einen Geheimcode</h2>
-  <p class="intro">Arbeitet zu zweit. Ihr könnt die Caesar-Hilfe in Auftrag 2 benutzen.</p>
-  <div class="question">
-    <h3>Dein Geheimcode</h3>
-    <p class="hint">1. Denk dir zwei kurze Wörter aus. Zum Beispiel: WIR KOMMEN.<br>2. Wähle einen Schlüssel von 1 bis 5.<br>3. Verschlüssele deine Wörter.</p>
-    <div class="field"><label for="ownPlain">Dein normaler Text (Klartext)</label><input id="ownPlain" data-save data-track placeholder="Zum Beispiel: WIR KOMMEN"></div>
-    <div class="field"><label for="ownKey">Dein Schlüssel</label><select id="ownKey" data-save><option value="">Wähle einen Schlüssel</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></div>
-    <div class="field"><label for="ownCipher">Dein Geheimcode</label><textarea id="ownCipher" data-save data-track autocapitalize="characters" placeholder="Schreibe hier deinen Geheimcode"></textarea></div>
+  <div class="divider"><span>Auftrag 3 · Wechsel-Code</span><span>3 / 4</span></div>
+  <h2 id="title3">Erst 1 Schritt, dann 2</h2>
+  <p class="intro">Beim Caesar-Code ist jeder Schritt gleich. Jetzt wechseln die Schritte. Das nennen wir hier <strong>Wechsel-Code</strong>.</p>
+  <div class="info"><strong>Unsere Regel:</strong><br>1. Buchstabe: 1 Schritt nach rechts.<br>2. Buchstabe: 2 Schritte nach rechts.<br>3. Buchstabe: wieder 1 Schritt.<br>4. Buchstabe: wieder 2 Schritte.<br><strong>Beispiel:</strong> T → U, I → K, G → H, E → G. Aus <strong>TIGER</strong> wird <strong>UKHGS</strong>.</div>
+  <div class="question inline-check">
+    <div><label class="task-label" for="q31"><span class="number">3.1</span>Schreibe <strong>CODE</strong> mit dem Wechsel-Code. Denk daran: 1 Schritt, 2 Schritte, 1 Schritt, 2 Schritte.</label><input id="q31" data-save data-track autocapitalize="characters" placeholder="Dein Geheimcode"></div>
+    <div><button class="btn small" type="button" data-check-target="q31" data-answer="DQEG" data-feedback="f31">Prüfen</button><div class="feedback" id="f31" role="status"></div></div>
   </div>
-  <div class="question">
-    <h3>Der Geheimcode von deinem Partner</h3>
-    <p class="hint">1. Gib deinem Partner nur den Geheimcode und den Schlüssel.<br>2. Dein Partner macht daraus wieder den Klartext.<br>3. Dann wechselt ihr.</p>
-    <div class="field"><label for="partnerCipher">Geheimcode von deinem Partner</label><textarea id="partnerCipher" data-save data-track autocapitalize="characters" placeholder="Schreibe hier den Geheimcode"></textarea></div>
-    <div class="field"><label for="partnerKey">Schlüssel von deinem Partner</label><select id="partnerKey" data-save><option value="">Wähle den Schlüssel</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></div>
-    <div class="field"><label for="partnerPlain">Normaler Text (Klartext)</label><input id="partnerPlain" data-save data-track placeholder="Was steht in der Nachricht?"></div>
+  <div class="question inline-check">
+    <div><label class="task-label" for="q32"><span class="number">3.2</span>Lies <strong>DQEG</strong>. Jetzt gehst du zurück: erst 1 Schritt nach links, dann 2 Schritte nach links. Was steht da?</label><input id="q32" data-save data-track autocapitalize="characters" placeholder="Entschlüsseltes Wort"></div>
+    <div><button class="btn small" type="button" data-check-target="q32" data-answer="CODE" data-feedback="f32">Prüfen</button><div class="feedback" id="f32" role="status"></div></div>
   </div>
-  <div class="question">
-    <div class="task-label"><span class="number">3.1</span>Warum kann man den Caesar-Code schnell knacken?</div>
-    <div class="choices" role="radiogroup" aria-label="Sicherheit des Caesar-Codes">
-      <label class="choice"><input type="radio" name="security" value="a" data-save><span>Man kann die wenigen Schlüssel einfach ausprobieren.</span></label>
-      <label class="choice"><input type="radio" name="security" value="b" data-save><span>Jeder Geheimcode hat nur drei Buchstaben.</span></label>
-      <label class="choice"><input type="radio" name="security" value="c" data-save><span>Das Wachssiegel fehlt.</span></label>
-    </div>
-    <button class="btn small" type="button" data-check-choice="security" data-answer="a" data-feedback="securityFeedback">Prüfen</button><div class="feedback" id="securityFeedback" role="status"></div>
-  </div>
+  <details class="helper"><summary>Wechsel-Hilfe für Auftrag 4 öffnen</summary><div class="helper-body">
+    <p>Schreibe <strong>ein Wort</strong>. Die Hilfe wechselt für dich zwischen 1 und 2 Schritten.</p>
+    <div class="field"><label for="switchText">Dein Wort</label><textarea id="switchText" placeholder="Schreibe hier ein Wort"></textarea></div>
+    <div class="actions"><button class="btn small" type="button" data-switch="encode">Verschlüsseln</button><button class="btn small secondary" type="button" data-switch="decode">Entschlüsseln</button></div>
+    <div class="output" id="switchOutput" role="status" aria-live="polite">Das Ergebnis erscheint hier.</div>
+  </div></details>
 </section>
-
 <section class="mission" id="auftrag4" aria-labelledby="title4">
-  <div class="divider"><span>Auftrag 4 · Eigener Code</span><span>4 / 4</span></div>
-  <h2 id="title4">Mach deinen eigenen Code</h2>
-  <p class="intro">Du brauchst diese 8 Zeichen: <strong>! ? + * # @ % &amp;</strong><br>Jedes Zeichen darf nur einmal vorkommen.</p>
+  <div class="divider"><span>Auftrag 4 · Partner-Code</span><span>4 / 4</span></div>
+  <h2 id="title4">Schick ein geheimes Wort</h2>
+  <p class="intro">Arbeitet zu zweit. Ihr könnt die Wechsel-Hilfe in Auftrag 3 benutzen.</p>
   <div class="question">
-    <div class="task-label"><span class="number">4.1</span>Schreibe unter jeden Buchstaben ein Zeichen. Zum Beispiel: Unter A kann ! stehen.</div>
-    <div class="code-grid" id="ownCodeGrid" aria-label="Eigener Zeichencode"></div>
-    <button class="btn small" type="button" data-check-code>Code prüfen</button><div class="feedback" id="codeFeedback" role="status"></div>
-  </div>
-  <div class="question inline-check">
-    <div><label class="task-label" for="ownBach"><span class="number">4.2</span>Schreibe <strong>BACH</strong> mit deinem Code. Schau für jeden Buchstaben in deiner Tabelle nach.</label><input id="ownBach" data-save data-track autocomplete="off" placeholder="Dein Geheimcode"></div>
-    <div><button class="btn small" type="button" data-check-own="BACH" data-target="ownBach" data-feedback="bachFeedback">Prüfen</button><div class="feedback" id="bachFeedback" role="status"></div></div>
+    <h3>Dein Wort</h3>
+    <p class="hint">1. Denk dir ein Wort mit 3 bis 6 Buchstaben aus.<br>2. Verschlüssele es mit dem Wechsel-Code.<br>3. Gib deinem Partner nur den Geheimcode.</p>
+    <div class="field"><label for="ownPlain">Dein Wort</label><input id="ownPlain" data-save data-track autocapitalize="characters" placeholder="Dein Wort"></div>
+    <div class="field"><label for="ownCipher">Dein Geheimcode</label><input id="ownCipher" data-save data-track autocapitalize="characters" placeholder="Dein Geheimcode"></div>
   </div>
   <div class="question">
-    <label class="task-label" for="q43"><span class="number">4.3</span>Wie kann dein Partner deinen Code lesen? Schreibe zwei kurze Sätze.</label>
-    <textarea id="q43" data-save data-track placeholder="Suche das Zeichen in der Tabelle. Dann schreibe …"></textarea>
+    <h3>Das Wort von deinem Partner</h3>
+    <p class="hint">1. Schreibe den Geheimcode von deinem Partner auf.<br>2. Entschlüssele ihn.<br>3. Vergleicht eure Wörter.</p>
+    <div class="field"><label for="partnerCipher">Geheimcode von deinem Partner</label><input id="partnerCipher" data-save data-track autocapitalize="characters" placeholder="Sein oder ihr Geheimcode"></div>
+    <div class="field"><label for="partnerPlain">Das Wort deines Partners</label><input id="partnerPlain" data-save data-track autocapitalize="characters" placeholder="Das normale Wort"></div>
   </div>
-  <div class="info"><strong>Kurzcheck – jetzt bist du dran:</strong><br>Verschlüsseln = nach rechts.<br>Entschlüsseln = nach links.</div>
-  <div class="question inline-check">
-    <div><label class="task-label" for="q44"><span class="number">4.4</span>Schreibe <strong>CODE</strong> als Geheimcode. Schlüssel 2: Gehe 2 Schritte nach rechts.</label><input id="q44" data-save data-track autocapitalize="characters" placeholder="Dein Geheimcode"></div>
-    <div><button class="btn small" type="button" data-check-target="q44" data-answer="EQFG" data-feedback="f44">Prüfen</button><div class="feedback" id="f44" role="status"></div></div>
+  <div class="question">
+    <div class="task-label"><span class="number">4.1</span>Was stimmt? Wähle einen Satz.</div>
+    <div class="choices" role="radiogroup" aria-label="Vergleich von Caesar und Wechsel-Code">
+      <label class="choice"><input type="radio" name="compare" value="a" data-save><span>Beim Wechsel-Code sind die Schritte nicht immer gleich.</span></label>
+      <label class="choice"><input type="radio" name="compare" value="b" data-save><span>Beim Wechsel-Code braucht man keine Buchstaben.</span></label>
+      <label class="choice"><input type="radio" name="compare" value="c" data-save><span>Beim Caesar-Code wechseln die Schritte immer zwischen 1 und 2.</span></label>
+    </div>
+    <button class="btn small" type="button" data-check-choice="compare" data-answer="a" data-feedback="compareFeedback">Prüfen</button><div class="feedback" id="compareFeedback" role="status"></div>
   </div>
-  <div class="question inline-check">
-    <div><label class="task-label" for="q45"><span class="number">4.5</span>Lies <strong>OCP</strong>. Schlüssel 2: Gehe 2 Schritte nach links. Was steht da?</label><input id="q45" data-save data-track autocapitalize="characters" placeholder="Dein Klartext"></div>
-    <div><button class="btn small" type="button" data-check-target="q45" data-answer="MAN" data-feedback="f45">Prüfen</button><div class="feedback" id="f45" role="status"></div></div>
+  <div class="question">
+    <label class="task-label" for="q42"><span class="number">4.2</span>Beende den Satz: „Ohne Schlüssel probiere ich die Zahlen …“</label>
+    <textarea id="q42" data-save data-track placeholder="Ohne Schlüssel probiere ich die Zahlen der Reihe nach."></textarea>
   </div>
 </section>
 
 <section class="finished" aria-labelledby="finishedTitle">
-  <h2 id="finishedTitle">Geschafft?</h2>
+  <h2 id="finishedTitle">Geschafft, Code-Knacker?</h2>
   <p>Schau dir deine Antworten an. Dann drucke deine Arbeit oder speichere sie als PDF. Auf dem iPad kannst du das PDF auch teilen.</p>
   <div class="actions" style="justify-content:center"><button class="btn" type="button" data-print>Drucken / PDF</button><a class="btn secondary" href="#top">Zum Anfang</a></div>
 </section>
-<footer>Codes im Mittelalter · Informatik · Klasse 6C<br>Deine Antworten bleiben nur auf diesem iPad in diesem Browser. Es werden keine Daten verschickt.</footer>
+<footer>HARBI · Informatik · Klasse 6C<br>Deine Antworten bleiben nur auf diesem iPad in diesem Browser. Es werden keine Daten verschickt.</footer>
 </main>
 </div>
 </div>
 <script>
 (() => {
   "use strict";
-  const STORAGE_KEY = "codes-mittelalter-6c-v1";
+  const STORAGE_KEY = "codes-6-einheit2-v1";
   const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-  const allowedSymbols = ["!", "?", "+", "*", "#", "@", "%", "&"];
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
-  $("#alphabetKey3").innerHTML = [...alphabet].map((letter, index) => {
-    const cipher = alphabet[(index + 3) % 26];
+  $("#alphabetKey2").innerHTML = [...alphabet].map((letter, index) => {
+    const cipher = alphabet[(index + 2) % 26];
     return `<div class="pair" aria-label="${letter} wird ${cipher}"><span>${letter}</span><span>${cipher}</span></div>`;
   }).join("");
-
-  $("#ownCodeGrid").innerHTML = [..."ABCDEFGH"].map(letter => `
-    <div class="code-cell"><label for="code-${letter}">${letter}</label><input id="code-${letter}" data-save data-code-input="${letter}" maxlength="1" autocomplete="off" autocapitalize="off" inputmode="text" aria-label="Geheimzeichen für ${letter}"></div>`).join("");
 
   $$('input[type="radio"][data-save]').forEach(radio => { radio.id = `${radio.name}-${radio.value}`; });
   const savedFields = $$('[data-save]');
@@ -313,19 +364,10 @@ footer{padding:22px 0 0;border-top:1px solid var(--line);font-size:.82rem;color:
   let saveTimer;
 
   function setStatus(text) { statusNodes.forEach(node => { node.textContent = text; }); }
-  try {
-    localStorage.setItem("codes-storage-test", "1");
-    localStorage.removeItem("codes-storage-test");
-  } catch (error) {
-    storageWorks = false;
-    setStatus("Automatisches Speichern ist nicht möglich. Bitte als PDF sichern.");
-  }
+  try { localStorage.setItem("codes-storage-test", "1");localStorage.removeItem("codes-storage-test"); }
+  catch (error) { storageWorks = false;setStatus("Speichern geht hier nicht. Bitte sichere deine Arbeit als PDF."); }
 
-  function resizeArea(area) {
-    area.style.height = "auto";
-    area.style.height = `${Math.max(112, area.scrollHeight)}px`;
-  }
-
+  function resizeArea(area) { area.style.height = "auto";area.style.height = `${Math.max(112, area.scrollHeight)}px`; }
   function updateProgress() {
     const fields = $$('[data-track]');
     const done = fields.filter(field => field.value.trim().length > 0).length;
@@ -333,83 +375,66 @@ footer{padding:22px 0 0;border-top:1px solid var(--line);font-size:.82rem;color:
     $$('[data-progress-text]').forEach(node => { node.textContent = `${done}/${fields.length}`; });
     $$('[data-progress-bar]').forEach(node => { node.style.width = `${percent}%`; });
     $$('.progress-track').forEach(node => {
-      node.setAttribute("role", "progressbar");
-      node.setAttribute("aria-label", "Ausgefüllte Antwortfelder");
+      node.setAttribute("role", "progressbar");node.setAttribute("aria-label", "Ausgefüllte Antwortfelder");
       node.setAttribute("aria-valuemin", "0");node.setAttribute("aria-valuemax", String(fields.length));node.setAttribute("aria-valuenow", String(done));
     });
   }
-
   function collectData() {
-    const data = {};
-    savedFields.forEach(field => { data[field.id] = field.type === "radio" ? field.checked : field.value; });
-    return data;
+    const data = {};savedFields.forEach(field => { data[field.id] = field.type === "radio" ? field.checked : field.value; });return data;
   }
-
   function saveNow() {
-    clearTimeout(saveTimer);
-    if (!storageWorks) return;
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(collectData()));
-      setStatus("Auf diesem Gerät gespeichert.");
-    } catch (error) {
-      storageWorks = false;
-      setStatus("Speichern nicht möglich. Bitte deine Arbeit als PDF sichern.");
-    }
+    clearTimeout(saveTimer);if (!storageWorks) return;
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(collectData()));setStatus("Auf diesem Gerät gespeichert."); }
+    catch (error) { storageWorks = false;setStatus("Speichern geht nicht. Bitte sichere deine Arbeit als PDF."); }
   }
-
-  function scheduleSave() {
-    clearTimeout(saveTimer);
-    saveTimer = setTimeout(saveNow, 250);
-  }
+  function scheduleSave() { clearTimeout(saveTimer);saveTimer = setTimeout(saveNow, 250); }
 
   if (storageWorks) {
     try {
       const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
       savedFields.forEach(field => {
         if (!(field.id in data)) return;
-        if (field.type === "radio") field.checked = Boolean(data[field.id]);
-        else field.value = data[field.id];
+        if (field.type === "radio") field.checked = Boolean(data[field.id]);else field.value = data[field.id];
       });
-      if (Object.keys(data).length) setStatus("Gespeicherte Antworten wurden geladen.");
-    } catch (error) {
-      localStorage.removeItem(STORAGE_KEY);
-      setStatus("Alte Angaben konnten nicht geladen werden. Du kannst neu beginnen.");
-    }
+      if (Object.keys(data).length) setStatus("Deine gespeicherten Antworten sind da.");
+    } catch (error) { localStorage.removeItem(STORAGE_KEY);setStatus("Du kannst jetzt neu anfangen."); }
+  }
+  function updateNameState() {
+    const nameField = $("#studentName");
+    const filled = nameField.value.trim().length > 0;
+    nameField.classList.toggle("is-filled", filled);
+    nameField.classList.toggle("is-empty", !filled);
   }
 
-  $$('textarea').forEach(resizeArea);
-  updateProgress();
-
+  $$('textarea').forEach(resizeArea);updateProgress();updateNameState();
   document.addEventListener("input", event => {
+    if (event.target.id === "studentName") updateNameState();
     if (event.target.matches('[data-save]')) scheduleSave();
     if (event.target.matches('textarea')) resizeArea(event.target);
     updateProgress();
   });
-  document.addEventListener("change", event => {
-    if (event.target.matches('[data-save]')) scheduleSave();
-    updateProgress();
-  });
+  document.addEventListener("change", event => { if (event.target.matches('[data-save]')) scheduleSave();updateProgress(); });
 
-  function normalized(value) {
-    return String(value).trim().toUpperCase().replaceAll("Ä", "AE").replaceAll("Ö", "OE").replaceAll("Ü", "UE").replaceAll("ß", "SS").replace(/\s+/g, " ");
+  function prepareGerman(value) { return String(value).toUpperCase().replaceAll("Ä", "AE").replaceAll("Ö", "OE").replaceAll("Ü", "UE").replaceAll("ß", "SS"); }
+  function normalized(value) { return prepareGerman(value).trim().replace(/\s+/g, " "); }
+  function shiftLetter(letter, amount) { return alphabet[(alphabet.indexOf(letter) + amount + 260) % 26]; }
+  function caesar(value, key) { return prepareGerman(value).replace(/[A-Z]/g, letter => shiftLetter(letter, key)); }
+  function switchCode(value, decode) {
+    let letterIndex = 0;const direction = decode ? -1 : 1;
+    return prepareGerman(value).replace(/[A-Z]/g, letter => {
+      const key = letterIndex % 2 === 0 ? 1 : 2;letterIndex += 1;return shiftLetter(letter, direction * key);
+    });
   }
-
   function showFeedback(id, message, success = false) {
-    const box = document.getElementById(id);
-    box.textContent = message;
-    box.className = `feedback show ${success ? "success" : "retry"}`;
+    const box = document.getElementById(id);box.textContent = message;box.className = `feedback show ${success ? "success" : "retry"}`;
   }
 
   $$('[data-check-target]').forEach(button => button.addEventListener("click", () => {
     const input = document.getElementById(button.dataset.checkTarget);
-    if (!input.value.trim()) {
-      showFeedback(button.dataset.feedback, "Trage zuerst deine Antwort ein.");
-      input.focus();return;
-    }
+    if (!input.value.trim()) { showFeedback(button.dataset.feedback, "Schreibe zuerst deine Antwort.");input.focus();return; }
     const correct = normalized(input.value) === normalized(button.dataset.answer);
-    showFeedback(button.dataset.feedback, correct ? "Richtig! Gut gemacht." : "Das stimmt noch nicht. Schau auf die Schritte und versuche es noch einmal.", correct);
+    showFeedback(button.dataset.feedback, correct ? "Richtig! Gut gemacht." : "Das stimmt noch nicht. Lies die Schritte und versuche es noch einmal.", correct);
   }));
-
   $$('[data-check-choice]').forEach(button => button.addEventListener("click", () => {
     const selected = $(`input[name="${button.dataset.checkChoice}"]:checked`);
     if (!selected) { showFeedback(button.dataset.feedback, "Wähle zuerst einen Satz aus.");return; }
@@ -417,79 +442,128 @@ footer{padding:22px 0 0;border-top:1px solid var(--line);font-size:.82rem;color:
     showFeedback(button.dataset.feedback, correct ? "Richtig! Gut gemacht." : "Das stimmt noch nicht. Lies die Sätze noch einmal.", correct);
   }));
 
-  function prepareGerman(value) {
-    return String(value).toUpperCase().replaceAll("Ä", "AE").replaceAll("Ö", "OE").replaceAll("Ü", "UE").replaceAll("ß", "SS");
-  }
-  function caesar(value, key, decode) {
-    const direction = decode ? -1 : 1;
-    return prepareGerman(value).replace(/[A-Z]/g, letter => alphabet[(alphabet.indexOf(letter) + direction * key + 260) % 26]);
-  }
-  $$('[data-caesar]').forEach(button => button.addEventListener("click", () => {
-    const text = $("#caesarText").value;
-    if (!text.trim()) { $("#caesarOutput").textContent = "Schreibe zuerst einen Text.";$("#caesarText").focus();return; }
-    const key = Number($("#caesarKey").value);
-    const result = caesar(text, key, button.dataset.caesar === "decode");
-    $("#caesarOutput").textContent = result;
-  }));
-
-  function readOwnCode() {
-    const inputs = $$('[data-code-input]');
-    const values = inputs.map(input => input.value.trim());
-    if (values.some(value => !value)) throw new Error("Fülle alle acht Felder aus.");
-    if (values.some(value => !allowedSymbols.includes(value))) throw new Error("Nimm nur diese Zeichen: ! ? + * # @ % &");
-    if (new Set(values).size !== values.length) throw new Error("Jedes Zeichen nur einmal. Suche die doppelten Zeichen und ändere sie.");
-    const mapping = {};
-    inputs.forEach(input => { mapping[input.dataset.codeInput] = input.value.trim(); });
-    return mapping;
-  }
-
-  $('[data-check-code]').addEventListener("click", () => {
-    try { readOwnCode();showFeedback("codeFeedback", "Super! Dein Code passt. Du kannst ihn jetzt benutzen.", true); }
-    catch (error) { showFeedback("codeFeedback", error.message); }
+  $('[data-brute]').addEventListener("click", () => {
+    const cipher = normalized($("#bruteCipher").value).replace(/[^A-Z]/g, "");
+    if (!cipher) { $("#bruteRows").innerHTML = '<div class="term"><strong>Stop</strong><span>Schreibe zuerst einen Geheimcode mit Buchstaben.</span></div>';$("#bruteCipher").focus();return; }
+    $("#bruteRows").innerHTML = [1,2,3,4,5].map(key => `<div class="term"><strong>Verschiebezahl ${key}</strong><span>${caesar(cipher, -key)}</span></div>`).join("");
   });
-
-  $$('[data-check-own]').forEach(button => button.addEventListener("click", () => {
-    try {
-      const mapping = readOwnCode();
-      const input = document.getElementById(button.dataset.target);
-      if (!input.value.trim()) { showFeedback(button.dataset.feedback, "Schreibe zuerst deinen Geheimcode.");input.focus();return; }
-      const expected = [...button.dataset.checkOwn].map(letter => mapping[letter]).join("");
-      const actual = input.value.replace(/\s+/g, "");
-      showFeedback(button.dataset.feedback, actual === expected ? "Richtig! Du hast deine Tabelle gut benutzt." : "Noch nicht. Schau bei jedem Buchstaben in deiner Tabelle nach.", actual === expected);
-    } catch (error) { showFeedback(button.dataset.feedback, error.message); }
+  $$('[data-switch]').forEach(button => button.addEventListener("click", () => {
+    const text = $("#switchText").value;
+    if (!text.trim()) { $("#switchOutput").textContent = "Schreibe zuerst ein Wort.";$("#switchText").focus();return; }
+    $("#switchOutput").textContent = switchCode(text, button.dataset.switch === "decode");
   }));
 
   $$('[data-print]').forEach(button => button.addEventListener("click", () => { saveNow();window.print(); }));
   $$('[data-reset]').forEach(button => button.addEventListener("click", () => {
     if (!window.confirm("Willst du wirklich alle Antworten löschen?")) return;
     if (storageWorks) localStorage.removeItem(STORAGE_KEY);
-    $$('input:not([readonly]), textarea').forEach(field => {
-      if (field.type === "radio" || field.type === "checkbox") field.checked = false;
-      else field.value = "";
-    });
-    $$('select').forEach(select => { select.selectedIndex = 0; });
+    $$('input:not([readonly]), textarea').forEach(field => { if (field.type === "radio" || field.type === "checkbox") field.checked = false;else field.value = ""; });
+    $("#bruteCipher").value = "XHMFYE";
+    $("#bruteRows").innerHTML = '<div class="term"><strong>Hier</strong><span>erscheinen deine fünf Versuche.</span></div>';
+    $("#switchOutput").textContent = "Das Ergebnis erscheint hier.";
     $$('.feedback').forEach(box => { box.className = "feedback";box.textContent = ""; });
-    $("#caesarOutput").textContent = "Das Ergebnis erscheint hier.";
-    $$('textarea').forEach(resizeArea);updateProgress();setStatus("Alle Antworten wurden gelöscht.");
+    $$('textarea').forEach(resizeArea);updateProgress();updateNameState();setStatus("Alle Antworten sind gelöscht.");
     window.scrollTo({ top: 0, behavior: "smooth" });
   }));
 
-  const sections = $$('.mission');
-  const sideLinks = $$('.side-nav a');
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        sideLinks.forEach(link => {
-          const active = link.getAttribute("href") === `#${entry.target.id}`;
-          link.classList.toggle("active", active);
-          if (active) link.setAttribute("aria-current", "location");else link.removeAttribute("aria-current");
-        });
+  const codeGame = $('[data-code-game]');
+  if (codeGame) {
+    const solution = "BAUM";
+    const slots = $$('[data-solution-slot]', codeGame);
+    const stopwatch = $('[data-stopwatch]', codeGame);
+    const timeDisplay = $('[data-stopwatch-time]', codeGame);
+    const timeAction = $('[data-stopwatch-action]', codeGame);
+    let gamePosition = 0;
+    let elapsed = 0;
+    let startedAt = 0;
+    let timerId;
+
+    function formatTime(milliseconds) {
+      const seconds = Math.floor(milliseconds / 1000);
+      const minutes = Math.floor(seconds / 60);
+      return `${String(minutes).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
+    }
+    function updateTime() {
+      const current = timerId === undefined ? elapsed : Date.now() - startedAt;
+      timeDisplay.textContent = formatTime(current);
+    }
+    function startTimer() {
+      if (timerId !== undefined) return;
+      startedAt = Date.now() - elapsed;
+      timerId = setInterval(updateTime, 200);
+      stopwatch.setAttribute("aria-pressed", "true");
+      stopwatch.setAttribute("aria-label", "Stoppuhr stoppen");
+      timeAction.textContent = "Stopp · klicken";
+    }
+    function stopTimer() {
+      if (timerId === undefined) return;
+      elapsed = Date.now() - startedAt;
+      clearInterval(timerId);
+      timerId = undefined;
+      updateTime();
+      stopwatch.setAttribute("aria-pressed", "false");
+      stopwatch.setAttribute("aria-label", "Stoppuhr erneut starten");
+      timeAction.textContent = "Start · klicken";
+    }
+    function resetGame() {
+      gamePosition = 0;
+      if (timerId !== undefined) clearInterval(timerId);
+      timerId = undefined;
+      elapsed = 0;
+      updateTime();
+      stopwatch.setAttribute("aria-pressed", "false");
+      stopwatch.setAttribute("aria-label", "Stoppuhr starten");
+      timeAction.textContent = "Start · klicken";
+      $$('.alphabet-letter', codeGame).forEach(button => {
+        button.classList.remove("is-correct", "is-wrong");
+        button.disabled = false;
+        button.setAttribute("aria-label", `Buchstabe ${button.dataset.letter}`);
       });
-    }, { rootMargin: "-15% 0px -65% 0px", threshold: 0 });
+      slots.forEach(slot => { slot.textContent = "_";slot.classList.remove("filled"); });
+    }
+    function checkGameLetter(button) {
+      if (gamePosition === solution.length || button.classList.contains("is-correct")) return;
+      const letter = button.dataset.letter;
+      if (letter === solution[gamePosition]) {
+        button.classList.remove("is-wrong");
+        button.classList.add("is-correct");
+        button.disabled = true;
+        button.setAttribute("aria-label", `${letter}, richtig`);
+        slots[gamePosition].textContent = letter;
+        slots[gamePosition].classList.add("filled");
+        gamePosition += 1;
+      } else {
+        button.classList.add("is-wrong");
+        button.setAttribute("aria-label", `${letter}, falsch`);
+      }
+    }
+
+    [...alphabet].forEach(letter => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "alphabet-letter";
+      button.textContent = letter;
+      button.dataset.letter = letter;
+      button.setAttribute("aria-label", `Buchstabe ${letter}`);
+      button.addEventListener("click", () => checkGameLetter(button));
+      $('[data-game-alphabet]', codeGame).append(button);
+    });
+    stopwatch.addEventListener("click", () => { if (timerId === undefined) startTimer();else stopTimer(); });
+    $('[data-game-reset]', codeGame).addEventListener("click", resetGame);
+  }
+
+  const sections = $$('.story, .mission');const sideLinks = $$('.side-nav a');
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      sideLinks.forEach(link => {
+        const active = link.getAttribute("href") === `#${entry.target.id}`;link.classList.toggle("active", active);
+        if (active) link.setAttribute("aria-current", "location");else link.removeAttribute("aria-current");
+      });
+    }), { rootMargin: "-15% 0px -65% 0px", threshold: 0 });
     sections.forEach(section => observer.observe(section));
   }
-  $$('.mobile-links a').forEach(link => link.addEventListener("click", () => { link.closest("details").removeAttribute("open"); }));
+  $$('.mobile-links a').forEach(link => link.addEventListener("click", () => link.closest("details").removeAttribute("open")));
   window.addEventListener("beforeprint", () => $$('textarea').forEach(resizeArea));
 })();
 </script>
